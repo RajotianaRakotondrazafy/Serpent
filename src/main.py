@@ -1,0 +1,51 @@
+import pygame
+import time
+from view.game_window import GameWindow
+from model.Snake import Snake
+from model.Apple import Apple
+from model.GoldenFood import GoldenFood
+from controller.game import Game
+
+def main():
+    pygame.init()
+    snake = Snake()
+    food  = Apple()
+    golden_food = GoldenFood()
+    window = GameWindow(snake, food, golden_food)
+    game = Game(snake, food, golden_food, window.bricks)
+    clock = pygame.time.Clock()
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r and game.isGameOver:
+                    snake = Snake()
+                    food  = Apple()
+                    golden_food = GoldenFood()
+                    window = GameWindow(snake, food, golden_food)
+                    game = Game(snake, food, golden_food, window.bricks)
+
+        if not game.isGameOver:
+            game.handle_input()
+            game.update()
+            if game.level_up:
+                window.set_bricks(game.bricks)
+                window.update(game.level, game.poison_apples, game.shield_food)
+                window.draw_level_up()
+                pygame.display.flip()
+                if time.time() - game.level_up_time >= 0.8:
+                    game.level_up = False
+            else:
+                window.update(game.level, game.poison_apples, game.shield_food)
+        else:
+            window.draw_game_over()
+            pygame.display.flip()
+
+        clock.tick(game.get_level_speed())
+    pygame.quit()
+
+if __name__ == "__main__":
+    main()
