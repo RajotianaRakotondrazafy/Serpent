@@ -1,9 +1,9 @@
 import pygame
 import time
 from view.game_window import GameWindow
-from model.Snake import Snake
-from model.Apple import Apple
-from model.GoldenFood import GoldenFood
+from model.Animal.Snake import Snake
+from model.Food.Apple import Apple
+from model.Food.GoldenFood import GoldenFood
 from controller.game import Game
 from controller.soundManager import SoundManager
 
@@ -39,13 +39,13 @@ def main():
             game.update()
             if game.level_up:
                 window.set_bricks(game.bricks)
-                window.update(game.level, game.poison_apples, game.shield_food)
+                window.update(game.level, game.poison_apples, game.shield_food, game.ia_snake)
                 window.draw_level_up()
                 pygame.display.flip()
                 if time.time() - game.level_up_time >= 0.8:
                     game.level_up = False
             else:
-                window.update(game.level, game.poison_apples, game.shield_food)
+                window.update(game.level, game.poison_apples, game.shield_food, game.ia_snake)
         else:
             window.draw_game_over()
             game.sound.stop_music()

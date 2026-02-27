@@ -14,9 +14,10 @@ class GameWindow :
         self.golden_food = golden_food
         self.bricks = generate_bricks(self.snake.body, self.food.position) 
 
-    def update(self, level, poisons, shield_food):
+    def update(self, level, poisons, shield_food, ia_snake):
         self.draw_grid()
         self.draw_snake()
+        self.draw_snake_ia(ia_snake)
         self.draw_apple()
         self.draw_golden_apple()
         self.draw_bricks()
@@ -152,6 +153,15 @@ class GameWindow :
             border_radius=6
         )
     
+    def draw_snake_ia(self, ia_snake):
+        if ia_snake.is_die:
+            return
+        for i, segment in enumerate(ia_snake.body):
+            x = segment[0] * GRID_SIZE
+            y = segment[1] * GRID_SIZE
+            color = (255, 100, 0) if i == 0 else (200, 70, 0)  # orange
+            pygame.draw.rect(self.screen, color, pygame.Rect(x, y, GRID_SIZE, GRID_SIZE))
+
     def draw_poisons(self, poisons):
         for poison in poisons:
             if not poison.active:

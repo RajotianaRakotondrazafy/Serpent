@@ -1,5 +1,5 @@
 import random
-from model.Food import Food
+from model.Food.Food import Food
 class GoldenFood(Food):
     def __init__(self):
         super().__init__()

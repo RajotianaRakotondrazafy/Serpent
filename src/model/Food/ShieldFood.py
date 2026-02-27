@@ -1,5 +1,5 @@
 import random
-from model.Food import Food
+from model.Food.Food import Food
 
 class ShieldFood(Food):
     def __init__(self):

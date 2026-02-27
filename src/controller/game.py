@@ -4,9 +4,10 @@ import random
 from collections import deque
 from constants.constants import DIRECTION_DROITE, DIRECTION_GAUCHE, DIRECTION_HAUT, DIRECTION_BAS, SCREEN_SIZE, GRID_SIZE
 from constants.constants import LEVELS, SCORE_PER_LEVEL
-from model.PoisonApple import PoisonApple
+from model.Food.PoisonApple import PoisonApple
 from utils.functions_bricks import generate_bricks
-from model.ShieldFood import ShieldFood
+from model.Food.ShieldFood import ShieldFood
+from model.Animal.IA_Snake import IA_Snake
 class Game:
     def __init__(self, snake, food, golden_food, bricks=None, sound= None):
         poison_count = random.randint(1, 15) 
@@ -22,9 +23,12 @@ class Game:
         self.poison_apples = [PoisonApple() for _ in range(poison_count)]
         self.shield_food = ShieldFood()
         self.sound = sound
+        self.ia_snake = IA_Snake()
 
     def update(self):
         if not self.isGameOver:
+            # L'IA choisit sa direction
+            self.ia_snake.move()
             if self.direction_queue:
                 next_direction = self.direction_queue.popleft()
                 self.snake.change_direction(next_direction)
