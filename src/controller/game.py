@@ -8,7 +8,7 @@ from model.PoisonApple import PoisonApple
 from utils.functions_bricks import generate_bricks
 from model.ShieldFood import ShieldFood
 class Game:
-    def __init__(self, snake, food, golden_food, bricks=None):
+    def __init__(self, snake, food, golden_food, bricks=None, sound= None):
         poison_count = random.randint(1, 15) 
         self.snake = snake
         self.food = food
@@ -21,6 +21,7 @@ class Game:
         self.direction_queue = deque(maxlen=2)
         self.poison_apples = [PoisonApple() for _ in range(poison_count)]
         self.shield_food = ShieldFood()
+        self.sound = sound
 
     def update(self):
         if not self.isGameOver:
@@ -30,12 +31,13 @@ class Game:
 
             previous_body = self.snake.body.copy()
             self.snake.move()
-            if self. check_wall_collision():
+            if self.check_wall_collision():
                 if self.snake.use_shield():
                     self._apply_shield_effect_wall()
                 else:
                     self.level_up = False
                     self.isGameOver = True
+                    self.sound.play_game_over_sound()
                     return
 
             elif self.check_self_collision():
@@ -44,6 +46,7 @@ class Game:
                 else:
                     self.level_up = False
                     self.isGameOver = True
+                    self.sound.play_game_over_sound()
                     return
             
             elif self.check_brick_collision():
@@ -52,6 +55,7 @@ class Game:
                 else:
                     self.level_up = False
                     self.isGameOver = True
+                    self.sound.play_game_over_sound()
                     return
 
             if self.snake.is_traversing and not self.check_brick_collision():
@@ -61,24 +65,29 @@ class Game:
                 self.snake.grow()
                 self.snake.set_score(self.snake.score + 1)
                 self.food.generate_food(self.snake.body, self.bricks)
+                self.sound.play_eat_sound()
             
             if self.eat_golden_apple():
+                self.sound.play_golden_apple_sound()
                 self.snake.grow()
                 self.snake.set_score(self.snake.score + 5)
                 self.golden_food.generate_food(self.snake.body, self.bricks)
 
             if self.eat_shield_food():
+                self.sound.play_shield_sound()
                 self.snake.add_shield()
                 self.shield_food.generate_food(self.snake.body, self.bricks)
 
             for poison in self.poison_apples:
                 if self.eat_poison_apple(poison):
+                    self.sound.play_poison_sound()
                     poison.generate_food(self.snake.body, self.bricks)
                     self.snake.shrink()
                     self.snake.set_score(self.snake.score - 3)
                     if self.snake.is_die:
                         self.level_up = False
                         self.isGameOver = True
+                        self.sound.play_game_over_sound()
                         return
                 
             self.golden_food.update(self.snake.body, self.bricks)
@@ -158,6 +167,7 @@ class Game:
         if new_level > self.level:
             self.level = new_level
             self.level_up = True
+            self.sound.play_level_up_sound()
             self.level_up_time = time.time()
             self.regenerate_bricks_for_level()
     

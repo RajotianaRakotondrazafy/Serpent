@@ -1,4 +1,5 @@
 import pygame
+import random
 import time
 from constants.constants import COLOR, BORDER, GAP, LETTER_GAP, LETTERS, SCREEN_SIZE, GRID_SIZE
 from constants.constants import SCORE_PER_LEVEL, LEVELS
@@ -6,14 +7,12 @@ from utils.functions_bricks import generate_bricks
 
 class GameWindow :
     def __init__(self, snake, food, golden_food):
-        pygame.display.set_caption("Serpent Game")     
+        pygame.display.set_caption("Serpent Game")       
         self.screen = pygame.display.set_mode(SCREEN_SIZE)
         self.snake = snake
         self.food = food
         self.golden_food = golden_food
         self.bricks = generate_bricks(self.snake.body, self.food.position) 
-        self.apple_image = pygame.image.load('assets/pomme.png').convert_alpha()
-        self.apple_image = pygame.transform.scale(self.apple_image, (GRID_SIZE, GRID_SIZE))    
 
     def update(self, level, poisons, shield_food):
         self.draw_grid()

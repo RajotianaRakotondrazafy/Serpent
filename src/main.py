@@ -5,14 +5,16 @@ from model.Snake import Snake
 from model.Apple import Apple
 from model.GoldenFood import GoldenFood
 from controller.game import Game
+from controller.soundManager import SoundManager
 
 def main():
     pygame.init()
     snake = Snake()
     food  = Apple()
     golden_food = GoldenFood()
+    sound = SoundManager()
     window = GameWindow(snake, food, golden_food)
-    game = Game(snake, food, golden_food, window.bricks)
+    game = Game(snake, food, golden_food, window.bricks, sound)
     clock = pygame.time.Clock()
     running = True
     while running:
@@ -20,13 +22,17 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
+            if event.type == pygame.USEREVENT + 1:
+                sound.play_random_music()
+
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r and game.isGameOver:
                     snake = Snake()
                     food  = Apple()
                     golden_food = GoldenFood()
+                    sound = SoundManager()
                     window = GameWindow(snake, food, golden_food)
-                    game = Game(snake, food, golden_food, window.bricks)
+                    game = Game(snake, food, golden_food, window.bricks, sound)
 
         if not game.isGameOver:
             game.handle_input()
@@ -42,6 +48,7 @@ def main():
                 window.update(game.level, game.poison_apples, game.shield_food)
         else:
             window.draw_game_over()
+            game.sound.stop_music()
             pygame.display.flip()
 
         clock.tick(game.get_level_speed())
