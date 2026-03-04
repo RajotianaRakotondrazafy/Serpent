@@ -1,6 +1,7 @@
 from constants.constants import DIRECTION_DROITE
 class Snake:
     def __init__(self):
+        self.position_initial = []
         self.body = self.get_position_initial()  
         self.direction = DIRECTION_DROITE  
         self.score = 0 
@@ -28,7 +29,7 @@ class Snake:
         self.direction = new_direction
 
     def get_position_initial(self):
-        return [(10, 10), (9, 10), (8, 10), (7, 10)] # 4 carrés : 1 tête + 3 corps
+        return self.position_initial
 
     def grow(self):
         tail_x, tail_y = self.body[-1]
@@ -37,7 +38,7 @@ class Snake:
         self.body.append(new_tail)  # ajouter un segment à la queue
 
     def reset(self):
-        self.body = [(10, 10), (9, 10), (8, 10), (7, 10)]
+        self.body = self.get_position_initial()
         self.direction = (1, 0)
 
     def set_score(self, score):

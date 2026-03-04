@@ -1,7 +1,7 @@
 import pygame
 import time
 from view.game_window import GameWindow
-from model.Animal.Snake import Snake
+from model.Animal.PlayerSnake import PlayerSnake
 from model.Food.Apple import Apple
 from model.Food.GoldenFood import GoldenFood
 from controller.game import Game
@@ -9,7 +9,7 @@ from controller.soundManager import SoundManager
 
 def main():
     pygame.init()
-    snake = Snake()
+    snake = PlayerSnake()
     food  = Apple()
     golden_food = GoldenFood()
     sound = SoundManager()

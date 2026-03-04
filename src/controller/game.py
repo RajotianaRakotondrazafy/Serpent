@@ -7,7 +7,7 @@ from constants.constants import LEVELS, SCORE_PER_LEVEL
 from model.Food.PoisonApple import PoisonApple
 from utils.functions_bricks import generate_bricks
 from model.Food.ShieldFood import ShieldFood
-from model.Animal.IA_Snake import IA_Snake
+from model.Animal.IASnake import IASnake
 class Game:
     def __init__(self, snake, food, golden_food, bricks=None, sound= None):
         poison_count = random.randint(1, 15) 
@@ -23,7 +23,7 @@ class Game:
         self.poison_apples = [PoisonApple() for _ in range(poison_count)]
         self.shield_food = ShieldFood()
         self.sound = sound
-        self.ia_snake = IA_Snake()
+        self.ia_snake = IASnake()
 
     def update(self):
         if not self.isGameOver:
