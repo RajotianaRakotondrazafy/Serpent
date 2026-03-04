@@ -27,14 +27,18 @@ class Game:
 
     def update(self):
         if not self.isGameOver:
-            # L'IA choisit sa direction
-            self.ia_snake.move()
+            # Player Snake
             if self.direction_queue:
                 next_direction = self.direction_queue.popleft()
                 self.snake.change_direction(next_direction)
 
             previous_body = self.snake.body.copy()
             self.snake.move()
+            
+            # IA Snake
+            self.ia_snake.choose_direction(self.food.position, self.bricks, self.snake.body)
+            self.ia_snake.move()
+            
             if self.check_wall_collision():
                 if self.snake.use_shield():
                     self._apply_shield_effect_wall()
@@ -70,6 +74,10 @@ class Game:
                 self.snake.set_score(self.snake.score + 1)
                 self.food.generate_food(self.snake.body, self.bricks)
                 self.sound.play_eat_sound()
+            if self.ia_eat_apple():
+                self.ia_snake.grow()
+                self.snake.set_score(self.snake.score - 1)
+                self.food.generate_food(self.snake.body, self.bricks)
             
             if self.eat_golden_apple():
                 self.sound.play_golden_apple_sound()
@@ -163,6 +171,10 @@ class Game:
 
     def eat_apple(self):
         head_x, head_y = self.snake.body[0]
+        return (head_x, head_y) == self.food.position
+    
+    def ia_eat_apple(self):
+        head_x, head_y = self.ia_snake.body[0]
         return (head_x, head_y) == self.food.position
     
     def check_level_up(self):

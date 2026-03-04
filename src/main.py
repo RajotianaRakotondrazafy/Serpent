@@ -27,7 +27,7 @@ def main():
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r and game.isGameOver:
-                    snake = Snake()
+                    snake = PlayerSnake()
                     food  = Apple()
                     golden_food = GoldenFood()
                     sound = SoundManager()
